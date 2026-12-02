@@ -7,45 +7,43 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: gray;
-    color: gray;
+    background: #e5e7eb;
+    color: #333;
     min-height: 100vh;
 }
 
-
 /* Navbar Full Width */
-
-/* NAVBAR FULL LAYAR */
 .navbar {
-    background-color: gray;
+    background-color: #374151;
     width: 100%;
     max-width: none;
-    height: 65px;
+    height: 70px;
     padding: 0 30px;
 
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 25px;
 
     margin: 0;
     border-radius: 0;
-    overflow: visible;
     position: relative;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
 }
 
 /* Menu Navbar */
 .navbar a {
-    color: gray;
+    color: #ffffff;
     text-decoration: none;
-    padding: 22px 25px;
+    padding: 25px 20px;
     display: inline-block;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .navbar a:hover {
-    background-color: gray;
+    background-color: #6b7280;
 }
-
 
 /* Kartu Profil */
 .profile-card {
@@ -53,11 +51,11 @@ body {
     max-width: 430px;
     margin: 60px auto;
     padding: 30px;
-    background: gray;
+    background: #ffffff;
     border-radius: 20px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    border: 1px solid #eee;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    border: 1px solid #d1d5db;
 }
 
 /* Foto Profil */
@@ -67,7 +65,7 @@ body {
     margin: 0 auto 20px;
     border-radius: 50%;
     overflow: hidden;
-    border: 5px solid;
+    border: 5px solid #9ca3af;
 }
 
 .profile-image img {
@@ -86,24 +84,25 @@ body {
 }
 
 .badge-skill {
-    background: gray;
-    color: #333;
+    background: #e5e7eb;
+    color: #374151;
     padding: 8px 13px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: bold;
+    border: 1px solid #d1d5db;
 }
 
 /* Nama dan Profesi */
 .profile-card h1 {
     font-size: 25px;
-    color: #333;
+    color: #1f2937;
     margin-bottom: 8px;
 }
 
 .profile-card h2 {
     font-size: 17px;
-    color: #333;
+    color: #6b7280;
     margin-bottom: 15px;
 }
 
@@ -111,7 +110,7 @@ body {
 .description {
     font-size: 14px;
     line-height: 1.7;
-    color: #333;
+    color: #6b7280;
     margin-bottom: 22px;
 }
 
@@ -127,22 +126,22 @@ body {
 .social-button {
     padding: 10px 15px;
     text-decoration: none;
-    color: #333;
+    color: white;
     border-radius: 8px;
     font-size: 13px;
     transition: 0.3s;
 }
 
 .instagram {
-    background: #e1306c;
+    background: #6b7280;
 }
 
 .github {
-    background: #24292e;
+    background: #374151;
 }
 
 .linkedin {
-    background: #0a66c2;
+    background: #9ca3af;
 }
 
 .social-button:hover {
@@ -153,7 +152,7 @@ body {
 /* Tombol Kontak */
 .contact-button {
     display: inline-block;
-    background: #7c3aed;
+    background: #374151;
     color: white;
     text-decoration: none;
     padding: 12px 25px;
@@ -163,24 +162,18 @@ body {
 }
 
 .contact-button:hover {
-    background: #5b21b6;
+    background: #111827;
 }
 
 /* Tampilan HP */
 @media (max-width: 480px) {
     .navbar {
-        padding: 15px 5%;
+        padding: 0 5%;
+        gap: 10px;
     }
 
-    .logo {
-        font-size: 18px;
-    }
-
-    .navbar ul {
-        gap: 12px;
-    }
-
-    .navbar ul li a {
+    .navbar a {
+        padding: 25px 12px;
         font-size: 13px;
     }
 
