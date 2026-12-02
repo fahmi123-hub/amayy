@@ -1,281 +1,134 @@
+
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #e9d5ff);
     min-height: 100vh;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background:
-        radial-gradient(circle at top left, #dbeafe 0, transparent 35%),
-        linear-gradient(135deg, #f1f5f9, #e8eef7);
-    color: #1e293b;
 }
 
-/* =========================
-   HEADER
-========================= */
-.main-header {
-    background-color: #1e293b;
-    color: #ffffff;
-    padding: 16px 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.header-container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 20px;
+/* Navbar */
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    padding: 18px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
 }
 
-.brand-title {
-    font-size: 20px;
+.logo {
+    font-size: 23px;
     font-weight: bold;
+    color: #6c3fc5;
 }
 
-.main-nav a {
-    color: #cbd5e1;
-    text-decoration: none;
-    margin-left: 16px;
-    font-size: 14px;
-    transition: color 0.3s;
-}
-
-.main-nav a:hover,
-.main-nav a.active {
-    color: #38bdf8;
-}
-
-/* =========================
-   PROFILE CARD
-========================= */
-.profile-card {
-    position: relative;
-    width: calc(100% - 40px);
-    max-width: 680px;
-    margin: 65px auto;
-    padding: 55px 55px 48px;
-    overflow: hidden;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 26px;
-    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.11);
-    text-align: center;
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease;
-}
-
-.profile-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 25px 65px rgba(15, 23, 42, 0.15);
-}
-
-.profile-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 9px;
-    background: linear-gradient(90deg, #2563eb, #38bdf8, #818cf8);
-}
-
-.profile-card::after {
-    content: "";
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    top: -130px;
-    right: -100px;
-    background: #eff6ff;
-    border-radius: 50%;
-    z-index: 0;
-}
-
-.profile-card > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* =========================
-   PROFILE IMAGE
-========================= */
-.profile-image {
-    margin-bottom: 25px;
-}
-
-.profile-image img {
-    display: block;
-    width: 185px;
-    height: 185px;
-    margin: 0 auto;
-    object-fit: cover;
-    border: 7px solid #eff6ff;
-    border-radius: 50%;
-    outline: 2px solid #bfdbfe;
-    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.18);
-    transition: transform 0.4s ease;
-}
-
-.profile-image img:hover {
-    transform: scale(1.06);
-}
-
-/* =========================
-   NAME & PROFESSION
-========================= */
-.profile-card h1 {
-    margin-bottom: 10px;
-    color: #0f172a;
-    font-size: 36px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.profile-card h2 {
-    margin-bottom: 20px;
-    color: #2563eb;
-    font-size: 18px;
-    font-weight: 650;
-}
-
-/* =========================
-   STATUS LABEL
-========================= */
-.profile-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 22px;
-    padding: 9px 17px;
-    color: #15803d;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.profile-status::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    background: #22c55e;
-    border-radius: 50%;
-}
-
-/* =========================
-   DESCRIPTION
-========================= */
-.description {
-    max-width: 490px;
-    margin: 0 auto 25px;
-    color: #64748b;
-    font-size: 16px;
-    line-height: 1.9;
-}
-
-/* =========================
-   PROFILE INFO
-========================= */
-.profile-info {
+.navbar ul {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 28px;
+    list-style: none;
+    gap: 25px;
 }
 
-.info-item {
-    padding: 10px 16px;
-    color: #475569;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-/* =========================
-   STATISTICS
-========================= */
-.profile-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 28px 0;
-    padding: 23px 10px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 15px;
-}
-
-.stat-item h3 {
-    margin-bottom: 6px;
-    color: #2563eb;
-    font-size: 25px;
-    font-weight: 800;
-}
-
-.stat-item p {
-    color: #64748b;
-    font-size: 12px;
-}
-
-/* =========================
-   SKILLS
-========================= */
-.skill-title {
-    margin-bottom: 15px;
-    color: #334155;
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.badge-skill {
-    display: inline-block;
-    margin: 0 4px 10px;
-    padding: 9px 16px;
-    color: #1d4ed8;
-    background: #eff6ff;
-    border: 1px solid #dbeafe;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 600;
+.navbar ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
     transition: 0.3s;
 }
 
-.badge-skill:hover {
-    color: white;
-    background: #2563eb;
-    border-color: #2563eb;
-    transform: translateY(-3px);
+.navbar ul li a:hover {
+    color: #7c3aed;
 }
 
-/* =========================
-   SOCIAL LINKS
-========================= */
+/* Kartu Profil */
+.profile-card {
+    width: 90%;
+    max-width: 430px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid #eee;
+}
+
+/* Foto Profil */
+.profile-image {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #8b5cf6;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Skill */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.badge-skill {
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Nama dan Profesi */
+.profile-card h1 {
+    font-size: 25px;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.profile-card h2 {
+    font-size: 17px;
+    color: #8b5cf6;
+    margin-bottom: 15px;
+}
+
+/* Deskripsi */
+.description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 22px;
+}
+
+/* Media Sosial */
 .social-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin: 25px 0 28px;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 .social-button {
-    min-width: 115px;
-    padding: 13px 18px;
-    color: white;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 700;
+    padding: 10px 15px;
     text-decoration: none;
-    transition: 0.3s ease;
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: 0.3s;
 }
 
 .instagram {
@@ -283,7 +136,7 @@ body {
 }
 
 .github {
-    background: #24292f;
+    background: #24292e;
 }
 
 .linkedin {
@@ -291,99 +144,46 @@ body {
 }
 
 .social-button:hover {
-    filter: brightness(0.9);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+    opacity: 0.85;
 }
 
-/* =========================
-   CONTACT BUTTON
-========================= */
+/* Tombol Kontak */
 .contact-button {
-    display: block;
-    width: 100%;
-    padding: 16px;
+    display: inline-block;
+    background: #7c3aed;
     color: white;
-    background: linear-gradient(135deg, #2563eb, #3b82f6);
-    border-radius: 11px;
-    font-size: 15px;
-    font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.2);
-    transition: 0.3s ease;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .contact-button:hover {
-    background: linear-gradient(135deg, #1d4ed8, #2563eb);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
+    background: #5b21b6;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
-@media screen and (max-width: 600px) {
-
-    .header-container {
-        padding: 18px 20px;
-        flex-direction: column;
-        gap: 17px;
+/* Tampilan HP */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 15px 5%;
     }
 
-    .brand-title {
-        font-size: 22px;
+    .logo {
+        font-size: 18px;
     }
 
-    .main-nav {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 18px;
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .navbar ul li a {
+        font-size: 13px;
     }
 
     .profile-card {
-        width: calc(100% - 28px);
-        margin: 32px auto;
-        padding: 42px 20px 30px;
-        border-radius: 20px;
+        margin: 35px auto;
+        padding: 22px;
     }
-
-    .profile-image img {
-        width: 150px;
-        height: 150px;
-    }
-
-    .profile-card h1 {
-        font-size: 28px;
-    }
-
-    .profile-card h2 {
-        font-size: 16px;
-    }
-
-    .description {
-        font-size: 14px;
-    }
-
-    .profile-stats {
-        gap: 5px;
-        padding: 18px 5px;
-    }
-
-    .stat-item h3 {
-        font-size: 21px;
-    }
-
-    .stat-item p {
-        font-size: 10px;
-    }
-
-    .social-links {
-        gap: 8px;
-    }
-
-    .social-button {
-        min-width: 95px;
-        padding: 11px 12px;
-        font-size: 12px;
-    }
-}   
+}
