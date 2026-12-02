@@ -11,38 +11,30 @@ body {
     min-height: 100vh;
 }
 
-/* Navbar */
-.navbar {
-    width: 100%;
-    background: #ffffff;
-    padding: 18px 8%;
+.navbar  {
+    background-color: #fff;
+    padding: 10px 0;
+    max-width: 1000px;
+    overflow: hidden;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    justify-content: center;
+    gap: 40px;
+    border-radius: 10px;
+    position: relative;
+    margin: auto;
+}
+
+.navbar a {
+    color: rgb(0, 2, 105);
+    text-decoration: none;
+    padding: 14px 20px;
+    display: block;
 }
 
 .logo {
     font-size: 23px;
     font-weight: bold;
     color: #6c3fc5;
-}
-
-.navbar ul {
-    display: flex;
-    list-style: none;
-    gap: 25px;
-}
-
-.navbar ul li a {
-    text-decoration: none;
-    color: #333;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.navbar ul li a:hover {
-    color: #7c3aed;
 }
 
 /* Kartu Profil */
