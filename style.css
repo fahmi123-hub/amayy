@@ -30,12 +30,6 @@ body {
     display: block;
 }
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #6c3fc5;
-}
-
 /* Kartu Profil */
 .profile-card {
     width: 90%;
