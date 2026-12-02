@@ -43,7 +43,7 @@ body {
 }
 
 .navbar a:hover {
-    background-color: #333;
+    background-color: gray;
 }
 
 
@@ -53,7 +53,7 @@ body {
     max-width: 430px;
     margin: 60px auto;
     padding: 30px;
-    background: #fff;
+    background: gray;
     border-radius: 20px;
     text-align: center;
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
@@ -86,7 +86,7 @@ body {
 }
 
 .badge-skill {
-    background: #fff;
+    background: gray;
     color: #333;
     padding: 8px 13px;
     border-radius: 20px;
