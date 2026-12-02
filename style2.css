@@ -1,45 +1,59 @@
+
 * {
-    
-   margin: 0;
+    margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    background-color: #e5e7eb;
     color: #333;
+    min-height: 100vh;
 }
 
+/* Bagian Welcome */
 .welcome {
     text-align: center;
-    margin-top: 50px;
+    margin-top: 30px;
     margin-bottom: 30px;
-    background-color: #fff;
-    padding: 20px;
-    
+    background-color: #ffffff;
+    color: #374151;
+    padding: 25px;
 }
 
-.navbar  {
-    background-color: #fff;
+/* Navbar Full Width */
+.navbar {
+    background-color: #374151;
     padding: 10px 0;
-    max-width: 1000px;
+    width: 100%;
+    max-width: none;
     overflow: hidden;
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 40px;
-    border-radius: 10px;
+    border-radius: 0;
     position: relative;
-    margin: auto;
+    margin: 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
 }
 
 .navbar a {
-    color: rgb(0, 2, 105);
+    color: #ffffff;
     text-decoration: none;
     padding: 14px 20px;
     display: block;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
+.navbar a:hover {
+    background-color: #6b7280;
+    border-radius: 5px;
+}
+
+/* Logo */
 .logo {
     width: 50px;
     height: 50px;
@@ -49,46 +63,67 @@ body {
     transform: translateY(-50%);
 }
 
+/* Kartu */
 .kartu {
-   background-color: #fff;
+    background-color: #ffffff;
+    color: #374151;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 20px;
     margin: 20px auto;
-    max-width: 600px;       
+    max-width: 600px;
+    border: 1px solid #d1d5db;
 }
 
+/* Tabel */
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
 }
+
 table, th, td {
-    border: 1px solid #ccc;
-    
+    border: 1px solid #d1d5db;
 }
+
 th, td {
     padding: 12px;
     text-align: left;
-    
 }
+
 th {
-    background-color: #f2f2f2;
+    background-color: #e5e7eb;
+    color: #374151;
 }
 
+td {
+    background-color: #ffffff;
+}
 
+/* Formulir */
 .formulir {
     display: grid;
     gap: 10px;
     margin-top: 16px;
 }
 
-.form-input, .form-dropdown {
+.form-input,
+.form-dropdown {
     padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 1px solid #9ca3af;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #333;
 }
 
+.form-input:focus,
+.form-dropdown:focus {
+    outline: none;
+    border-color: #4b5563;
+    box-shadow: 0 0 4px rgba(75,85,99,0.3);
+}
+
+/* Tombol Form */
 .form-actions {
     display: flex;
     gap: 10px;
@@ -98,81 +133,116 @@ th {
 .form-button {
     padding: 10px;
     max-width: 100px;
-    background-color: rgb(255, 102, 102);
-    color: #fff;
+    background-color: #9ca3af;
+    color: #ffffff;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .form-button-submit {
     padding: 10px;
     max-width: 100px;
-    background-color: rgb(84, 162, 84);
-    color: #fff;
+    background-color: #374151;
+    color: #ffffff;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .form-button:hover {
-    background-color: rgb(230, 80, 80);
+    background-color: #6b7280;
 }
 
+.form-button-submit:hover {
+    background-color: #111827;
+}
+
+/* Notifikasi */
 .notifikasi {
     margin-top: 12px;
     padding: 10px 14px;
-    background-color: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
-    border-radius: 4px;
+    background-color: #e5e7eb;
+    color: #374151;
+    border: 1px solid #9ca3af;
+    border-radius: 5px;
 }
 
+/* Daftar Data */
 .daftar-data {
     margin-top: 20px;
 }
 
+/* Tombol Hapus */
 .tombol-hapus {
     padding: 6px 12px;
-    background-color: #dc3545;
-    color: #fff;
+    background-color: #6b7280;
+    color: #ffffff;
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .tombol-hapus:hover {
-    background-color: #b02a37;
+    background-color: #374151;
 }
 
+/* Footer */
 .footer {
-    background-color: #fff;
+    background-color: #374151;
+    color: #ffffff;
     text-align: center;
     padding: 20px 0;
     margin-top: 30px;
-    border-top: 1px solid #ccc;
-    
+    border-top: 1px solid #d1d5db;
 }
 
+/* Sosial Media */
 .sosmed {
     width: 30px;
     height: 30px;
     margin: 0 5px;
 }
 
+/* Tampilan Responsif */
 @media (max-width: 768px) {
+
     .welcome {
         margin-top: 24px;
         padding: 18px 14px;
     }
 
     .navbar {
-        width: calc(100% - 32px);
+        width: 100%;
         gap: 12px;
+        padding: 10px;
+    }
+
+    .navbar a {
+        padding: 12px;
+        font-size: 14px;
     }
 
     .kartu {
         width: calc(100% - 32px);
+        padding: 15px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .menu a {
+        text-align: center;
     }
 
     table {
@@ -180,32 +250,10 @@ th {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
-}
 
-/* Media Query untuk tampilan responsif di layar perangkat HP */
-@media (max-width: 768px) {
-  main {
-    padding: 12px;
-  }
-
-  .kartu {
-    padding: 15px;
-  }
-
-  /* Menu ditumpuk secara vertikal pada layar kecil */
-  .menu {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .menu a {
-    text-align: center;
-  }
-
-  th,
-  td {
-    padding: 8px;
-    font-size: 13px;
-  }
+    th,
+    td {
+        padding: 8px;
+        font-size: 13px;
+    }
 }
