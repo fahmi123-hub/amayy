@@ -1,70 +1,140 @@
-// Menunggu seluruh halaman HTML selesai dimuat browser 
-document.addEventListener("DOMContentLoaded", function () {    
-    // 1. MENGENALKAN ELEMEN HTML KE JAVASCRIPT (Pakai ID)    
-    const formPendaftaran = document.getElementById("formPendaftaran");    
-    const inputNama = document.getElementById("nama");    
-    const inputPassword = document.getElementById("password");    
-    const errorPassword = document.getElementById("errorPassword");    
-    const selectJurusan = document.getElementById("jurusan");    
-    // 2. CEK PASSWORD SECARA LANGSUNG SAAT DIKETIK (Event: 'input')    
-    inputPassword.addEventListener("input", function () {        
-        const jumlahHuruf = inputPassword.value.length;        
-        if (jumlahHuruf > 0 && jumlahHuruf < 8) {            
-            // Jika huruf antara 1 sampai 7 -> Muncul peringatan merah            
-            errorPassword.textContent = "⚠️ Password kurang panjang (" + jumlahHuruf + "/8 karakter)";            
-            errorPassword.style.color = "#dc2626";            
-            inputPassword.style.borderColor = "#dc2626";        
-        } else if (jumlahHuruf >= 8) {            
-            // Jika sudah 8 huruf atau lebih -> Muncul tanda hijau aman            
-            errorPassword.textContent = "✅ Password sudah aman";            
-            errorPassword.style.color = "#16a34a"; 
-            inputPassword.style.borderColor = "#16a34a";        
-        } else {            
-            // Jika kotak dikosongkan kembali -> Bersihkan peringatan            
-            errorPassword.textContent = "";            
-            inputPassword.style.borderColor = "#cbd5e1";       
-        }    
-    });    
-    // 3. CEK DATA SAAT TOMBOL 'DAFTAR SEKARANG' DIKLIK (Event: 'submit')    
-    formPendaftaran.addEventListener("submit", function (event) {        
-        // Cek ulang apakah password masih kurang dari 8 karakter        
-        if (inputPassword.value.length < 8) {            
-            alert("Gagal Mendaftar! Password wajib minimal 8 karakter.");            
-            event.preventDefault(); // Tahan form agar tidak terkirim            
-            inputPassword.focus();  // Arahkan kursor ke kotak password            
-            return;        
-        }        
-        // Ambil teks nama jurusan yang dipilih siswa        
-        const jurusanDipilih = selectJurusan.options[selectJurusan.selectedIndex].text;        
-        // Munculkan kotak konfirmasi Ya / Batal        
-        const yakin = confirm(           
-            "Cek kembali data pendaftaranmu:" +          
-            "Nama    : " + inputNama.value +  "" +  
-            "Jurusan : " + jurusanDipilih +   ""  +      
-            "Klik OK jika data sudah benar."        
-        );        
-            // Jika siswa klik 'Cancel' (Batal), hentikan pengiriman data        
-            if (!yakin) {           
-                event.preventDefault();        
-                }    
-            });   
-            // 4. BERSIHKAN PERINGATAN SAAT TOMBOL 'RESET FORM' DIKLIK (Event: 'reset')    
-            formPendaftaran.addEventListener("reset", function () {        
-                errorPassword.textContent = "";        
-                inputPassword.style.borderColor = "#cbd5e1";    
-            });    
-            // 5. EFEK ZOOM HALUS SAAT KOTAK INPUT DIKLIK (Event: 'focus' & 'blur')    
-            const semuaKotak = document.querySelectorAll("input, select, textarea");    
-            semuaKotak.forEach(function (kotak) {        
-                // Saat kotak diklik        
-                kotak.addEventListener("focus", function () {            
-                    if (kotak.type !== "radio" && kotak.type !== "checkbox") {                
-                        kotak.style.transform = "scale(1.01)";            
-                    }        
-                });        
-                // Saat pindah ke kotak lain        
-                kotak.addEventListener("blur", function () {            
-                    kotak.style.transform = "scale(1)";        
-                });    
-            });
-        });
+document.addEventListener('DOMContentLoaded', function () {
+  // Variabel const untuk kunci penyimpanan dan referensi elemen HTML
+  const KUNCI_STORAGE = 'daftarSiswa';
+  const formPendaftaran = document.getElementById('formPendaftaran');
+  const tombolReset = document.getElementById('resetForm');
+  const tabelSiswa = document.getElementById('tabel-siswa');
+  const kotakNotifikasi = document.getElementById('notifikasi');
+
+  // Variabel let bertipe Array untuk menyimpan daftar data siswa
+  let daftarSiswa = muatData();
+  let timerNotifikasi;
+
+  // Fungsi untuk memuat data dari localStorage menggunakan JSON.parse
+  function muatData() {
+    const dataTersimpan = localStorage.getItem(KUNCI_STORAGE);
+    if (dataTersimpan) {
+      try {
+        const parsed = JSON.parse(dataTersimpan);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    return [];
+  }
+
+  // Fungsi untuk menyimpan data ke localStorage menggunakan JSON.stringify
+  function simpanData() {
+    localStorage.setItem(KUNCI_STORAGE, JSON.stringify(daftarSiswa));
+  }
+
+  // Fungsi sistem notifikasi untuk memberi pesan kepada pengguna
+  function tampilkanNotifikasi(pesan) {
+    kotakNotifikasi.textContent = pesan;
+    kotakNotifikasi.hidden = false;
+
+    clearTimeout(timerNotifikasi);
+    timerNotifikasi = setTimeout(function () {
+      kotakNotifikasi.hidden = true;
+    }, 3000);
+  }
+
+  // Fungsi untuk menampilkan daftar data siswa ke dalam tabel HTML
+  function tampilkanData() {
+    tabelSiswa.innerHTML = '';
+
+    if (daftarSiswa.length === 0) {
+      tabelSiswa.innerHTML =
+        '<tr><td colspan="5">Belum ada data siswa yang terdaftar.</td></tr>';
+      return;
+    }
+
+    for (let i = 0; i < daftarSiswa.length; i++) {
+      const siswa = daftarSiswa[i];
+      const baris = document.createElement('tr');
+
+      const kolomNo = document.createElement('td');
+      kolomNo.textContent = i + 1;
+
+      const kolomNama = document.createElement('td');
+      kolomNama.textContent = siswa.nama;
+
+      const kolomKelas = document.createElement('td');
+      kolomKelas.textContent = siswa.kelas;
+
+      const kolomNilai = document.createElement('td');
+      kolomNilai.textContent = siswa.nilai;
+
+      const kolomAksi = document.createElement('td');
+      const tombolHapus = document.createElement('button');
+      tombolHapus.type = 'button';
+      tombolHapus.className = 'tombol-hapus';
+      tombolHapus.textContent = 'Hapus';
+      tombolHapus.addEventListener('click', function () {
+        hapusSiswa(i);
+      });
+      kolomAksi.appendChild(tombolHapus);
+
+      baris.appendChild(kolomNo);
+      baris.appendChild(kolomNama);
+      baris.appendChild(kolomKelas);
+      baris.appendChild(kolomNilai);
+      baris.appendChild(kolomAksi);
+
+      tabelSiswa.appendChild(baris);
+    }
+  }
+
+  // Fungsi untuk menghapus data siswa berdasarkan indeks array dengan dialog confirm
+  function hapusSiswa(indeks) {
+    const siswa = daftarSiswa[indeks];
+    const konfirmasi = confirm('Apakah Anda yakin ingin menghapus data "' + siswa.nama + '"?');
+
+    if (konfirmasi) {
+      daftarSiswa.splice(indeks, 1);
+      simpanData();
+      tampilkanData();
+      tampilkanNotifikasi('Data siswa "' + siswa.nama + '" berhasil dihapus.');
+    }
+  }
+
+  // Event listener saat formulir pendaftaran dikirim
+  formPendaftaran.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const namaInput = document.getElementById('nama').value.trim();
+    const kelasInput = document.getElementById('kelas').value;
+    const nilaiInput = Number(document.getElementById('nilai').value);
+
+    if (!namaInput) {
+      tampilkanNotifikasi('Nama lengkap tidak boleh kosong.');
+      return;
+    }
+
+    // Tipe data Objek untuk merepresentasikan satu data siswa
+    const siswaBaru = {
+      nama: namaInput,
+      kelas: kelasInput,
+      nilai: nilaiInput
+    };
+
+    // Menambahkan objek siswa baru ke dalam array daftarSiswa
+    daftarSiswa.push(siswaBaru);
+    simpanData();
+    tampilkanData();
+
+    formPendaftaran.reset();
+    tampilkanNotifikasi('Pendaftaran atas nama "' + siswaBaru.nama + '" berhasil disimpan.');
+  });
+
+  // Event listener untuk tombol reset formulir
+  if (tombolReset) {
+    tombolReset.addEventListener('click', function () {
+      formPendaftaran.reset();
+    });
+  }
+
+  // Menampilkan data awal saat halaman pertama kali dibuka
+  tampilkanData();
+});
