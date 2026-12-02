@@ -17,7 +17,7 @@ body {
 
 /* NAVBAR FULL LAYAR */
 .navbar {
-    background-color: #fff;
+    background-color: gray;
     width: 100%;
     max-width: none;
     height: 65px;
@@ -35,7 +35,7 @@ body {
 
 /* Menu Navbar */
 .navbar a {
-    color: white;
+    color: gray;
     text-decoration: none;
     padding: 22px 25px;
     display: inline-block;
