@@ -1,36 +1,48 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kartu Profil Portofolio Interaktif</title>
+    <title>Kartu Profil Portofolio</title>
 
-    <!-- Menghubungkan file CSS eksternal -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">My Portfolio</div>
+
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="pendaftaran.html">Pendaftaran</a></li>
+        </ul>
+    </nav>
+
+    <!-- Container Profil -->
     <main class="profile-card">
+
         <!-- Foto Profil -->
         <div class="profile-image">
-            <img
-                src="amayy.jpeg"
-                alt="Foto profil"
-            >
+            <img src="amayy.jpeg" alt="Foto profil">
+        </div>
+
+        <!-- Skill di bawah foto -->
+        <div class="skills">
+            <span class="badge-skill">HTML5</span>
+            <span class="badge-skill">CSS3</span>
+            <span class="badge-skill">JavaScript</span>
+            <span class="badge-skill">PHP</span>
+            <span class="badge-skill">MySQL</span>
+            <span class="badge-skill">Bootstrap</span>
+            <span class="badge-skill">Flexbox</span>
         </div>
 
         <!-- Informasi Profil -->
         <h1>Fahmi Adhari Akbar</h1>
 
-<div class="skills">
-<span class="badge-skill">HTML5</span>
-<span class="badge-skill">CSS3</span>
-<span class="badge-skill">Flexbox</span>
-                                
         <h2>Web Developer</h2>
-
-
-
 
         <p class="description">
             Halo! Saya seorang pelajar Rekayasa Perangkat Lunak
@@ -38,28 +50,38 @@
             Saya senang belajar teknologi baru dan membuat website.
         </p>
 
-        <!-- Tombol Media Sosial -->
+        <!-- Media Sosial -->
         <div class="social-links">
-            <a href="https://www.instagram.com/faa_adhr?rpxt=MTN0dHQ4ZmJpaDJ3YQ==" target="_blank"
-               rel="noopener noreferrer" class="social-button instagram">
+
+            <a href="https://www.instagram.com/faa_adhr?rpxt=MTN0dHQ4ZmJpaDJ3YQ=="
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-button instagram">
                 Instagram
             </a>
 
-            <a href="https://github.com/" target="_blank"
-               rel="noopener noreferrer" class="social-button github">
+            <a href="https://github.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-button github">
                 GitHub
             </a>
 
-            <a href="https://linkedin.com/" target="_blank"
-               rel="noopener noreferrer" class="social-button linkedin">
+            <a href="https://linkedin.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-button linkedin">
                 LinkedIn
             </a>
+
         </div>
 
         <!-- Tombol Kontak -->
-        <a href="mailto:emailkamu@example.com" class="contact-button">
+        <a href="mailto:emailkamu@example.com"
+           class="contact-button">
             Hubungi Saya
         </a>
+
     </main>
 
 </body>
